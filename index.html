@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Controle de Ferramentas</title>
+  <title>Controle de Ferramentas - Nível</title>
 
   <style>
     :root {
@@ -19,7 +19,6 @@
       --ok: #1a7f4b;
     }
 
-    /* Modo escuro automático */
     @media (prefers-color-scheme: dark) {
       :root {
         --bg: #0e1621;
@@ -42,7 +41,8 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI",
+        Roboto, Arial, sans-serif;
     }
 
     main {
@@ -68,7 +68,6 @@
       margin: 0 0 20px;
     }
 
-    /* Cartão da ferramenta */
     .tool {
       display: flex;
       align-items: center;
@@ -96,7 +95,6 @@
       font-size: 24px;
     }
 
-    /* Campos */
     label {
       display: block;
       text-align: left;
@@ -128,7 +126,6 @@
       cursor: not-allowed;
     }
 
-    /* Declaração */
     .chk {
       display: flex;
       gap: 12px;
@@ -146,7 +143,6 @@
       margin-top: 2px;
     }
 
-    /* Botões */
     button {
       width: 100%;
       padding: 16px;
@@ -171,7 +167,6 @@
       font-size: 14px;
     }
 
-    /* Tela de confirmação */
     .ok {
       display: none;
     }
@@ -207,6 +202,7 @@
   <main>
 
     <!-- FORMULÁRIO -->
+
     <div id="form">
 
       <div class="logo">⛑️</div>
@@ -217,17 +213,24 @@
         Preencha seus dados para confirmar a retirada da ferramenta.
       </p>
 
+      <!-- FERRAMENTA -->
+
       <div class="tool">
+
         <div class="ic">📏</div>
 
         <div>
           <small>FERRAMENTA</small>
-          <b id="tn">Trena</b>
+          <b id="tn">Nível</b>
           <span id="tc">Código: 00123</span>
         </div>
+
       </div>
 
+      <!-- NOME -->
+
       <label for="nome">👤 Nome completo</label>
+
       <input
         id="nome"
         type="text"
@@ -235,7 +238,10 @@
         autocomplete="name"
       >
 
+      <!-- CPF -->
+
       <label for="cpf">🪪 CPF</label>
+
       <input
         id="cpf"
         type="tel"
@@ -244,13 +250,19 @@
         placeholder="Digite seu CPF (xxx.xxx.xxx-xx)"
       >
 
+      <!-- MOTIVO DA RETIRADA -->
+
       <label for="motivo">📝 Motivo da retirada</label>
+
       <textarea
         id="motivo"
         placeholder="Informe por que está retirando esta ferramenta..."
       ></textarea>
 
+      <!-- HORÁRIO DE DEVOLUÇÃO -->
+
       <label for="devolucao">🕔 Horário de devolução</label>
+
       <input
         id="devolucao"
         type="text"
@@ -258,21 +270,29 @@
         readonly
       >
 
+      <!-- DECLARAÇÃO -->
+
       <label class="chk">
+
         <input id="ok" type="checkbox">
+
         <span>
           Declaro que sou o responsável pela retirada desta ferramenta
           e estou ciente das normas de uso.
         </span>
+
       </label>
 
       <p class="err" id="err"></p>
 
-      <button id="btn">Confirmar retirada</button>
+      <button id="btn">
+        Confirmar retirada
+      </button>
 
     </div>
 
-    <!-- CONFIRMAÇÃO -->
+    <!-- TELA DE CONFIRMAÇÃO -->
+
     <div class="ok" id="done">
 
       <div class="big">✅</div>
@@ -294,17 +314,19 @@
   </main>
 
   <script>
+
     (function () {
 
       const $ = (id) => document.getElementById(id);
 
       // 1. NOME E CÓDIGO DA FERRAMENTA PELA URL
+
       // Exemplo:
-      // index.html?ferramenta=Trena&codigo=00123
+      // index.html?ferramenta=Nível&codigo=00123
 
       const params = new URLSearchParams(location.search);
 
-      const nomeF = params.get("ferramenta") || "Trena";
+      const nomeF = params.get("ferramenta") || "Nível";
       const cod = params.get("codigo") || "00123";
 
       $("tn").textContent = nomeF;
@@ -314,7 +336,9 @@
 
       $("cpf").addEventListener("input", (e) => {
 
-        let v = e.target.value.replace(/\D/g, "").slice(0, 11);
+        let v = e.target.value
+          .replace(/\D/g, "")
+          .slice(0, 11);
 
         v = v.replace(/(\d{3})(\d)/, "$1.$2")
              .replace(/(\d{3})(\d)/, "$1.$2")
@@ -330,7 +354,10 @@
 
         c = c.replace(/\D/g, "");
 
-        if (c.length !== 11 || /^(\d)\1+$/.test(c)) {
+        if (
+          c.length !== 11 ||
+          /^(\d)\1+$/.test(c)
+        ) {
           return false;
         }
 
@@ -398,7 +425,8 @@
         }
 
         if (!$("ok").checked) {
-          err.textContent = "Marque a declaração para continuar.";
+          err.textContent =
+            "Marque a declaração para continuar.";
           return;
         }
 
@@ -446,7 +474,8 @@
 
             "Horário de devolução: " + devolucao + "\n\n" +
 
-            "Declaro ser o responsável pela retirada e estar ciente das normas de uso.";
+            "Declaro ser o responsável pela retirada " +
+            "e estar ciente das normas de uso.";
 
           window.open(
             "https://wa.me/?text=" + encodeURIComponent(msg),
@@ -464,6 +493,7 @@
       });
 
     })();
+
   </script>
 
 </body>
