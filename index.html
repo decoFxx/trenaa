@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Controle de Ferramentas - Nível</title>
+  <title>Controle de Ferramentas - Trena</title>
 
   <style>
     :root {
@@ -221,7 +221,7 @@
 
         <div>
           <small>FERRAMENTA</small>
-          <b id="tn">Nível</b>
+          <b id="tn">Trena</b>
           <span id="tc">Código: 00123</span>
         </div>
 
@@ -321,12 +321,9 @@
 
       // 1. NOME E CÓDIGO DA FERRAMENTA PELA URL
 
-      // Exemplo:
-      // index.html?ferramenta=Nível&codigo=00123
-
       const params = new URLSearchParams(location.search);
 
-      const nomeF = params.get("ferramenta") || "Nível";
+      const nomeF = params.get("ferramenta") || "Trena";
       const cod = params.get("codigo") || "00123";
 
       $("tn").textContent = nomeF;
